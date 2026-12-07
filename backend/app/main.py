@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import DATA_DIR, ensure_directories
-from app.routers import analysis, jobs, presets, projects
+from app.routers import analysis, export, jobs, presets, projects
 from app.services.ffmpeg_proxy import has_nvenc
 from app.services.storage import ensure_default_preset
 from app.services.transcribe import detect_whisper_device
@@ -35,6 +35,7 @@ app.add_middleware(
 
 app.include_router(projects.router)
 app.include_router(analysis.router)
+app.include_router(export.router)
 app.include_router(presets.router)
 app.include_router(jobs.router)
 

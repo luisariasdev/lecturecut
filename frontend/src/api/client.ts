@@ -1,4 +1,5 @@
 import type {
+  ExportedFileInfo,
   HealthInfo,
   InputVideoInfo,
   JobState,
@@ -77,6 +78,18 @@ export const api = {
       method: "POST",
       body: JSON.stringify(opts),
     }),
+
+  startExport: (
+    projectId: string,
+    opts: { mode: "preview_60s" | "final"; start_time?: number; output_filename?: string }
+  ) =>
+    request<JobState>(`/api/projects/${encodeURIComponent(projectId)}/export`, {
+      method: "POST",
+      body: JSON.stringify(opts),
+    }),
+
+  listExports: (projectId: string) =>
+    request<ExportedFileInfo[]>(`/api/projects/${encodeURIComponent(projectId)}/exports`),
 
   listPresets: () => request<Preset[]>("/api/presets"),
 

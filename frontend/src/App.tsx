@@ -11,6 +11,7 @@ import {
   Sliders,
 } from "lucide-react";
 import { api } from "./api/client";
+import { ExportModal } from "./components/ExportModal";
 import { ProjectSelector } from "./components/ProjectSelector";
 import { ChaptersPanel } from "./components/Sidebar/ChaptersPanel";
 import { FormulasPanel } from "./components/Sidebar/FormulasPanel";
@@ -31,6 +32,7 @@ export default function App() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [skipCutsLive, setSkipCutsLive] = useState(true);
   const [selectedOverlayId, setSelectedOverlayId] = useState<string | null>(null);
+  const [exportModalMode, setExportModalMode] = useState<"preview_60s" | "final" | null>(null);
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const { project, loading, saving, error, reload, updateProject, replaceProject } =
@@ -252,20 +254,18 @@ export default function App() {
           </span>
         </div>
 
-        {/* Export buttons placeholder (wired in Phase 3) */}
+        {/* Export buttons */}
         <div className="flex items-center gap-2">
           <button
-            disabled
-            title="Disponible en Fase 3: Motor de exportación FFmpeg"
-            className="flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-400 opacity-70"
+            onClick={() => setExportModalMode("preview_60s")}
+            className="flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-slate-700"
           >
-            <Download className="h-3.5 w-3.5" />
+            <Download className="h-3.5 w-3.5 text-amber-400" />
             Exportar prueba (60s)
           </button>
           <button
-            disabled
-            title="Disponible en Fase 3: Motor de exportación FFmpeg"
-            className="flex items-center gap-1.5 rounded-md bg-indigo-600/50 px-3 py-1.5 text-xs font-medium text-white/70 opacity-70"
+            onClick={() => setExportModalMode("final")}
+            className="flex items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-500"
           >
             <Download className="h-3.5 w-3.5" />
             Exportar vídeo final
@@ -371,6 +371,15 @@ export default function App() {
           </div>
         </aside>
       </div>
+
+      {exportModalMode && (
+        <ExportModal
+          project={project}
+          initialMode={exportModalMode}
+          currentTime={currentTime}
+          onClose={() => setExportModalMode(null)}
+        />
+      )}
     </div>
   );
 }

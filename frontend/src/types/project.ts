@@ -177,3 +177,11 @@ export interface HealthInfo {
   whisper_device: string;
   whisper_compute_type: string;
 }
+
+export interface ExportedFileInfo {
+  filename: string;
+  path: string;
+  size_bytes: number;
+  modified_at: number;
+  url: string;
+}
